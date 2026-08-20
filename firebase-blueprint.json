@@ -1,0 +1,56 @@
+{
+  "entities": {
+    "inspections": {
+      "title": "Bus Inspection",
+      "description": "Inspection checklists for BMTA Zone 6 buses",
+      "properties": {
+        "staffId": { "type": "string" },
+        "staffName": { "type": "string" },
+        "busNumber": { "type": "string" },
+        "route": { "type": "string" },
+        "depot": { "type": "string" },
+        "date": { "type": "string" },
+        "status": { "type": "string", "enum": ["passed", "failed"] },
+        "issues": { "type": "array", "items": { "type": "string" } },
+        "checkItems": { "type": "object" },
+        "photoUrls": { "type": "array", "items": { "type": "string" } },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["busNumber", "route", "date", "status"]
+    },
+    "schedules": {
+      "title": "Staff Schedule",
+      "description": "Work shifts and bus assignments",
+      "properties": {
+        "staffId": { "type": "string" },
+        "staffName": { "type": "string" },
+        "date": { "type": "string" },
+        "shiftName": { "type": "string" },
+        "shiftTime": { "type": "string" },
+        "route": { "type": "string" },
+        "routeName": { "type": "string" },
+        "busNumber": { "type": "string" },
+        "busType": { "type": "string" },
+        "status": { "type": "string", "enum": ["active", "upcoming", "completed"] }
+      },
+      "required": ["staffId", "date", "shiftName", "route", "busNumber"]
+    },
+    "emergencies": {
+      "title": "Emergency Report",
+      "description": "Emergency and breakdown incidents",
+      "properties": {
+        "type": { "type": "string", "enum": ["accident", "breakdown", "illness", "fire"] },
+        "typeLabel": { "type": "string" },
+        "details": { "type": "string" },
+        "reportedBy": { "type": "string" },
+        "staffId": { "type": "string" },
+        "busNumber": { "type": "string" },
+        "location": { "type": "string" },
+        "timestamp": { "type": "string" },
+        "status": { "type": "string", "enum": ["reported", "in_progress", "resolved"] }
+      },
+      "required": ["type", "typeLabel", "timestamp"]
+    }
+  }
+}

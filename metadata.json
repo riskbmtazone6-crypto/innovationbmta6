@@ -1,0 +1,6 @@
+{
+  "name": "BMTA Zone 6 Management",
+  "description": "ระบบบริหารจัดการและตรวจสภาพรถโดยสาร ขสมก. เขตการเดินรถที่ 6",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
